@@ -1,0 +1,291 @@
+@font-face {
+  font-family: 'Host Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url('../fontes/host-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF;
+}
+@font-face {
+  font-family: 'Host Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url('../fontes/host-grotesk-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../fontes/geist-mono-latin.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+  interpolate-size: allow-keywords;
+
+  --bg: #0a0a0a;
+  --painel: #121212;
+  --alto: #1a1a1a;
+  --f1: rgb(255 255 255 / 0.045);
+  --f2: rgb(255 255 255 / 0.085);
+  --f3: rgb(255 255 255 / 0.14);
+  --fio: rgb(255 255 255 / 0.08);
+  --fio2: rgb(255 255 255 / 0.16);
+
+  --fg: #f2f2f2;
+  --t2: #b0b0b0;
+  --t3: #979797;
+  --fraco: rgb(255 255 255 / 0.22);
+  --escuro: #0a0a0a;
+  --erro: #ff8f8f;
+
+  --sans: 'Host Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace;
+
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --vaivem: cubic-bezier(0.65, 0, 0.35, 1);
+  --saida: cubic-bezier(0.55, 0, 1, 0.45);
+
+  --topo: 44px;
+  --lado: 264px;
+  --folha: 392px;
+  --pad: max(32px, 2.6vw);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 14px/1.5 var(--sans);
+  overflow: hidden;
+  user-select: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+dl,
+dd {
+  margin: 0;
+  font-weight: 400;
+}
+img,
+svg,
+canvas {
+  display: block;
+}
+svg {
+  flex: none;
+}
+[hidden] {
+  display: none !important;
+}
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+::selection {
+  background: rgb(255 255 255 / 0.24);
+}
+::placeholder {
+  color: var(--t3);
+  opacity: 1;
+}
+input::-ms-reveal {
+  display: none;
+}
+input[type='number'] {
+  appearance: textfield;
+}
+input[type='number']::-webkit-inner-spin-button {
+  display: none;
+}
+.fala {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.16) content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 0.32) content-box;
+}
+
+@keyframes surge {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes abre {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+@keyframes corre {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(334%);
+  }
+}
+
+.app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.app::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  border: 1px solid var(--fio);
+  pointer-events: none;
+}
+body.maxi .app::after {
+  display: none;
+}
+
+.barra {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 95;
+  height: 2px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms var(--curva);
+}
+.barra.on {
+  opacity: 1;
+}
+.barra span {
+  display: block;
+  height: 100%;
+  background: var(--fg);
+  transform: translateX(-100%);
+}
+.barra.on:not(.medida) span {
+  width: 30%;
+  animation: corre 1.4s var(--vaivem) infinite;
+}
+.barra.medida span {
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+  transition: transform 320ms var(--curva);
+}
+
+.topo {
+  position: relative;
+  z-index: 20;
+  flex: none;
+  height: var(--topo);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 22px;
+}
+.marca {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.demo {
+  font-size: 13px;
+  color: var(--t3);
+}
+.jans {
+  height: 100%;
+  margin-left: auto;
+  display: flex;
+}
+.jan {
+  width: 46px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--t2);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+.jan svg {
+  width: 12px;
+  height: 12px;
+}
+.jan:hover {
+  background: var(--f2);
+  color: var(--fg);
+}
+.fim:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+.jan:focus-visible {
+  outline-offset: -4px;
+}
+.jan .ivolta,
+body.maxi .jan .imaxi {
+  display: none;
+}
+body.maxi .jan .ivolta {
+  display: block;
+}

@@ -1,0 +1,145 @@
+.login {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 24px var(--topo);
+  transition:
+    opacity 320ms var(--curva),
+    display 320ms allow-discrete;
+}
+
+.login[hidden] {
+  position: absolute;
+  inset: var(--topo) 0 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.radar {
+  position: absolute;
+  inset: calc(var(--topo) * -1) 0 0;
+  width: 100%;
+  height: calc(100% + var(--topo));
+  pointer-events: none;
+}
+.miolo {
+  position: relative;
+  width: min(540px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.miolo > * {
+  animation: sobe 700ms var(--curva) backwards;
+}
+.miolo > :nth-child(2) {
+  animation-delay: 60ms;
+}
+.miolo > :nth-child(3) {
+  animation-delay: 120ms;
+}
+.miolo > :nth-child(n + 4) {
+  animation-delay: 180ms;
+}
+.login h1 {
+  font-size: clamp(44px, 4.6vw, 60px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.sub {
+  max-width: 42ch;
+  margin-top: 18px;
+  color: var(--t2);
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.token {
+  width: 100%;
+  height: 60px;
+  margin-top: 32px;
+  padding: 0 8px 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: #141414;
+  box-shadow:
+    inset 0 0 0 1px var(--fio2),
+    0 0 0 0 transparent;
+  transition: box-shadow 200ms var(--curva);
+}
+.token:focus-within {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.55),
+    0 0 0 6px rgb(255 255 255 / 0.05);
+}
+.token input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--mono);
+  font-size: 14px;
+  user-select: text;
+}
+.token input:focus-visible {
+  outline: none;
+}
+.token input::placeholder {
+  font-family: var(--sans);
+  font-size: 15px;
+}
+.token input:placeholder-shown ~ #olho,
+.token input:not(:placeholder-shown) ~ .cola {
+  display: none;
+}
+.cola {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--t2);
+  font-size: 14px;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.cola:hover:not(:disabled) {
+  background: var(--f2);
+  color: var(--fg);
+}
+.token .btn {
+  height: 44px;
+  padding: 0 22px;
+  font-size: 14.5px;
+}
+.token .cego,
+.token.ve .olho {
+  display: none;
+}
+.token.ve .cego {
+  display: block;
+}
+.nota {
+  min-height: 21px;
+  margin-top: 16px;
+  color: var(--t3);
+}
+.nota.err {
+  color: var(--erro);
+}
+.risco {
+  margin-top: 4px;
+  color: var(--t2);
+  text-wrap: balance;
+}
+.login .tbtn {
+  margin-top: 26px;
+  font-size: 14px;
+}

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scrapper</title>
+<style>{{css}}</style>
+</head>
+<body>
+<div class="app">
+  <div class="barra" id="barra" aria-hidden="true"><span></span></div>
+
+  <header class="topo" id="topo">
+    <span class="marca">Scrapper</span>
+    <span class="demo" id="demo" hidden>Demonstração</span>
+    <div class="jans">
+      <button class="jan" type="button" data-acao="mini" title="Minimizar" aria-label="Minimizar">
+        <svg viewBox="0 0 12 12"><path d="M2 6h8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+      </button>
+      <button class="jan" type="button" data-acao="maxi" title="Maximizar" aria-label="Maximizar">
+        <svg class="imaxi" viewBox="0 0 12 12"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+        <svg class="ivolta" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><rect x="2" y="3.8" width="6.2" height="6.2" rx="1"/><path d="M4.2 3.7V2.8a.8.8 0 01.8-.8h4.2a.8.8 0 01.8.8v4.2a.8.8 0 01-.8.8h-.9"/></svg>
+      </button>
+      <button class="jan fim" type="button" data-acao="fecha" title="Fechar" aria-label="Fechar">
+        <svg viewBox="0 0 12 12"><path d="M2.6 2.6l6.8 6.8M9.4 2.6l-6.8 6.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="login" id="login">
+    <canvas class="radar" id="radar" aria-hidden="true"></canvas>
+    <section class="miolo" id="miolo">
+      <h1>Quem tem badge<br>no servidor?</h1>
+      <p class="sub">Cole o token da sua conta do Discord para ver os membros e as badges de cada um.</p>
+      <form class="token" id="form" autocomplete="off" spellcheck="false">
+        <label class="fala" for="token">Token da conta do Discord</label>
+        <input id="token" type="password" placeholder="Token da conta" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="nota risco">
+        <button class="ibtn" id="olho" type="button" aria-label="Mostrar token" aria-pressed="false">
+          <svg class="olho" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8s2.4-4.2 6.5-4.2S14.5 8 14.5 8s-2.4 4.2-6.5 4.2S1.5 8 1.5 8z"/><circle cx="8" cy="8" r="1.9"/></svg>
+          <svg class="cego" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8s2.4-4.2 6.5-4.2S14.5 8 14.5 8s-2.4 4.2-6.5 4.2S1.5 8 1.5 8z"/><path d="M2.5 2.5l11 11"/></svg>
+        </button>
+        <button class="cola" id="colar" type="button">Colar</button>
+        <button class="btn forte" id="entrar" type="submit">Conectar</button>
+      </form>
+      <p class="nota" id="nota" role="status">O token fica só na memória e vai apenas para o Discord.</p>
+      <p class="risco" id="risco">Usar o token da sua conta é contra as regras do Discord, e ela pode ser banida.</p>
+      <button class="tbtn" id="verdemo" type="button">Ver demonstração</button>
+    </section>
+  </main>
+
+  <main class="casa" id="casa" hidden>
+    <aside class="lado" aria-label="Servidores">
+      <div class="lupa">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="7" cy="7" r="4.3"/><path d="M10.4 10.4L13.6 13.6"/></svg>
+        <input id="buscag" type="text" placeholder="Buscar servidor" aria-label="Buscar servidor" autocomplete="off" spellcheck="false">
+        <button class="x" id="limpag" type="button" hidden aria-label="Limpar busca">
+          <svg viewBox="0 0 12 12"><path d="M2.6 2.6l6.8 6.8M9.4 2.6l-6.8 6.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="Lista de servidores">
+        <span class="fundo" id="fundo" aria-hidden="true"></span>
+        <button class="guild" id="todos" type="button" data-dica="Varre todos os servidores e junta as contas repetidas">
+          <span class="gi fio" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.6"/><path d="M2.6 8h10.8M8 2.4c1.6 1.6 2.4 3.5 2.4 5.6s-.8 4-2.4 5.6c-1.6-1.6-2.4-3.5-2.4-5.6s.8-4 2.4-5.6z"/></svg>
+          </span>
+          <span class="gnome">Todos os servidores</span>
+        </button>
+        <div id="guilds"></div>
+      </nav>
+
+      <div class="conta" id="conta"></div>
+    </aside>
+
+    <section class="area">
+      <div class="palco" id="palco">
+        <canvas class="pradar" id="pradar" aria-hidden="true"></canvas>
+        <div class="pmiolo" id="pmiolo">
+          <div id="vazio">
+            <h2>Escolha um servidor</h2>
+            <p>Os membros e as badges aparecem aqui.</p>
+          </div>
+          <div id="lendo" hidden>
+            <span class="gi gig" aria-hidden="true"></span>
+            <h2></h2>
+            <p role="status"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="vista" id="vista" hidden>
+        <header class="cab">
+          <span class="gi gim" id="icone" aria-hidden="true"></span>
+          <div class="ctxt">
+            <h1 id="nome"></h1>
+            <p class="cinfo"><span id="resumo"></span><button class="falhas" id="falhas" type="button" hidden></button></p>
+          </div>
+          <div class="acoes">
+            <button class="ibtn" id="atualiza" type="button" aria-label="Atualizar membros" data-dica="Atualizar membros">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 8a5.2 5.2 0 11-1.5-3.7"/><path d="M13.4 2.6v2.9h-2.9"/></svg>
+            </button>
+            <div class="pop">
+              <button class="btn" id="exportar" type="button" aria-haspopup="menu" aria-expanded="false">Exportar</button>
+              <div class="menu" id="saidas" role="menu" hidden>
+                <p class="mnota" id="quantas"></p>
+                <button type="button" role="menuitem" data-tipo="ids">Copiar IDs</button>
+                <button type="button" role="menuitem" data-tipo="txt">Salvar em TXT</button>
+                <button type="button" role="menuitem" data-tipo="csv">Salvar em CSV (Excel)</button>
+                <button type="button" role="menuitem" data-tipo="json">Salvar em JSON</button>
+                <hr>
+                <button type="button" role="menuitem" data-tipo="pasta">Abrir pasta de exports</button>
+              </div>
+            </div>
+            <div class="pop dupla">
+              <button class="btn forte" id="scan" type="button" data-dica="Busca Nitro, boost, bio e conexões de cada conta">Escanear perfis</button>
+              <button class="btn" id="parar" type="button" hidden>Parar</button>
+              <button class="btn forte" id="ritmo" type="button" aria-label="Ritmo do escaneamento" aria-haspopup="menu" aria-expanded="false">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.6l3 3 3-3"/></svg>
+              </button>
+              <div class="menu" id="ritmos" role="menu" hidden>
+                <p class="mnota">Ritmo do escaneamento</p>
+                <button type="button" role="menuitemradio" aria-checked="false" data-modo="fast">Rápido<small>50 perfis por minuto, perto do limite</small></button>
+                <button type="button" role="menuitemradio" aria-checked="true" data-modo="normal">Padrão<small>25 por minuto, com folga</small></button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-modo="slow">Lento<small>15 por minuto, até 240 por hora</small></button>
+                <hr>
+                <button type="button" role="menuitem" id="cache">Limpar cache de perfis</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="abas" id="abas" role="group" aria-label="Tipo de conta">
+          <button class="aba on" type="button" aria-pressed="true" data-aba="todos">Todos<span>0</span></button>
+          <button class="aba" type="button" aria-pressed="false" data-aba="badges">Com badges<span>0</span></button>
+          <button class="aba" type="button" aria-pressed="false" data-aba="nitro">Nitro<span>0</span></button>
+          <button class="aba" type="button" aria-pressed="false" data-aba="boost">Boosters<span>0</span></button>
+          <button class="aba" type="button" aria-pressed="false" data-aba="glitch" data-dica="Tem a insígnia de boost e não tem a de Nitro">Glitch<span>0</span></button>
+          <button class="aba" type="button" aria-pressed="false" data-aba="bots">Bots<span>0</span></button>
+          <span class="traco" id="traco" aria-hidden="true"></span>
+        </div>
+
+        <div class="corpo" id="corpo">
+          <div class="opcoes">
+            <div class="lupa">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="7" cy="7" r="4.3"/><path d="M10.4 10.4L13.6 13.6"/></svg>
+              <input id="busca" type="text" placeholder="Buscar por nome, usuário ou ID" aria-label="Buscar conta" autocomplete="off" spellcheck="false">
+              <button class="x" id="limpa" type="button" hidden aria-label="Limpar busca">
+                <svg viewBox="0 0 12 12"><path d="M2.6 2.6l6.8 6.8M9.4 2.6l-6.8 6.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <button class="btn" id="filtrar" type="button" aria-expanded="false" aria-controls="folha">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 4.5h11M4.8 8h6.4M6.9 11.5h2.2"/></svg>
+              Filtros<span class="n" id="nfiltros" hidden>0</span>
+            </button>
+            <div class="sel">
+              <select id="ordem" aria-label="Ordenar por">
+                <option value="badges">Mais badges</option>
+                <option value="nome">Nome (A–Z)</option>
+                <option value="velha">Conta mais antiga</option>
+                <option value="nova">Conta mais recente</option>
+                <option value="entrou">Entrou recentemente</option>
+              </select>
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.6l3 3 3-3"/></svg>
+            </div>
+          </div>
+
+          <div class="usados" id="usados" hidden>
+            <div class="chips" id="tags"></div>
+            <button class="tbtn" type="button" data-zera>Limpar</button>
+          </div>
+
+          <div class="lista" id="lista"></div>
+        </div>
+
+        <div class="erro" id="erro" hidden>
+          <h2>Não foi possível raspar os membros</h2>
+          <p id="motivo"></p>
+          <button class="btn forte" id="denovo" type="button">Tentar de novo</button>
+        </div>
+
+        <aside class="folha" id="folha" inert>
+          <section class="fmiolo" id="filtros" aria-label="Filtros" hidden>
+            <header class="fcab">
+              <h2>Filtros</h2>
+              <button class="tbtn" id="zerar" type="button" data-zera hidden>Limpar</button>
+              <button class="ibtn" type="button" data-fecha aria-label="Fechar filtros">
+                <svg viewBox="0 0 12 12"><path d="M2.6 2.6l6.8 6.8M9.4 2.6l-6.8 6.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              </button>
+            </header>
+            <div class="rola">
+              <div class="grupo">
+                <h3>Prontos</h3>
+                <div class="chips" id="prontos"></div>
+                <button class="tbtn" id="guardar" type="button">Salvar os filtros atuais</button>
+                <form class="novo" id="novo" hidden>
+                  <input class="caixa" id="novonome" type="text" maxlength="26" placeholder="Nome" aria-label="Nome do filtro salvo" autocomplete="off">
+                  <button class="btn" type="submit">Salvar</button>
+                  <button class="tbtn" id="desistir" type="button">Cancelar</button>
+                </form>
+              </div>
+
+              <details class="grupo" open>
+                <summary>Badges</summary>
+                <label class="chave"><span>Mostrar badges ocultas na lista</span><input id="ocultas" type="checkbox" role="switch"></label>
+                <label class="chave"><span>Só contas com badge oculta</span><input id="soocultas" type="checkbox" role="switch"></label>
+                <div class="lupa">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="7" cy="7" r="4.3"/><path d="M10.4 10.4L13.6 13.6"/></svg>
+                  <input id="buscab" type="text" placeholder="Buscar badge" aria-label="Buscar badge" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="seg" id="quais" role="radiogroup" aria-label="Combinar badges">
+                  <button class="on" type="button" role="radio" aria-checked="true" data-quais="any" data-dica="A conta tem pelo menos uma das marcadas">Qualquer uma</button>
+                  <button type="button" role="radio" aria-checked="false" data-quais="all" data-dica="A conta tem todas as marcadas">Todas juntas</button>
+                </div>
+                <div class="grade" id="grade"></div>
+                <button class="tbtn" id="desmarcar" type="button" hidden>Desmarcar badges</button>
+              </details>
+
+              <details class="grupo">
+                <summary>Nome</summary>
+                <div class="seg" id="qualnome" role="radiogroup" aria-label="Qual nome">
+                  <button class="on" type="button" role="radio" aria-checked="true" data-nome="username">@usuário</button>
+                  <button type="button" role="radio" aria-checked="false" data-nome="display">Nome exibido</button>
+                </div>
+                <div class="chips" id="tamanhos">
+                  <button class="chip on" type="button" data-tam="any">Todos</button>
+                  <button class="chip" type="button" data-tam="2l">2 letras</button>
+                  <button class="chip" type="button" data-tam="3l">3 letras</button>
+                  <button class="chip" type="button" data-tam="4l">4 letras</button>
+                  <button class="chip" type="button" data-tam="2c">2 chars</button>
+                  <button class="chip" type="button" data-tam="3c">3 chars</button>
+                  <button class="chip" type="button" data-tam="4c">4 chars</button>
+                  <button class="chip" type="button" data-tam="le3">≤ 3 chars</button>
+                </div>
+                <div class="pares">
+                  <label class="campo"><span>Mínimo</span><input class="caixa" id="nickMin" type="number" min="1" max="32" placeholder="1"></label>
+                  <label class="campo"><span>Máximo</span><input class="caixa" id="nickMax" type="number" min="1" max="32" placeholder="32"></label>
+                </div>
+                <label class="campo"><span>Caracteres</span>
+                  <span class="sel">
+                    <select id="nickKind">
+                      <option value="any">Qualquer um</option>
+                      <option value="letters">Só letras (a–z)</option>
+                      <option value="alnum">Letras e números</option>
+                      <option value="nonalpha">Com número ou símbolo</option>
+                    </select>
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.6l3 3 3-3"/></svg>
+                  </span>
+                </label>
+              </details>
+
+              <details class="grupo">
+                <summary>Ano da conta</summary>
+                <div class="chips" id="anos">
+                  <button class="chip on" type="button" data-ano="any">Todos</button>
+                  <button class="chip" type="button" data-ano="2015">2015</button>
+                  <button class="chip" type="button" data-ano="2016">2016</button>
+                  <button class="chip" type="button" data-ano="2017">2017</button>
+                  <button class="chip" type="button" data-ano="2018">2018</button>
+                  <button class="chip" type="button" data-ano="le2017">≤ 2017</button>
+                  <button class="chip" type="button" data-ano="le2019">≤ 2019</button>
+                </div>
+                <div class="pares">
+                  <label class="campo"><span>De</span><input class="caixa" id="yearMin" type="number" min="2015" max="2030" placeholder="2015"></label>
+                  <label class="campo"><span>Até</span><input class="caixa" id="yearMax" type="number" min="2015" max="2030" placeholder="2026"></label>
+                </div>
+              </details>
+
+              <details class="grupo">
+                <summary>Perfil e conexões</summary>
+                <p class="leve">Bio e conexões só aparecem depois de escanear os perfis.</p>
+                <div class="chips" id="extras">
+                  <button class="chip" type="button" aria-pressed="false" data-extra="extraGif">Avatar ou banner GIF</button>
+                  <button class="chip" type="button" aria-pressed="false" data-extra="extraClan">Tag de servidor</button>
+                  <button class="chip" type="button" aria-pressed="false" data-extra="extraBio">Com bio</button>
+                  <button class="chip" type="button" aria-pressed="false" data-extra="extraCustomAvatar">Avatar próprio</button>
+                </div>
+                <label class="campo"><span>Conexão</span>
+                  <span class="sel">
+                    <select id="connFilter">
+                      <option value="any">Tanto faz</option>
+                      <option value="has_any">Com alguma conexão</option>
+                      <option value="github">GitHub</option>
+                      <option value="steam">Steam</option>
+                      <option value="spotify">Spotify</option>
+                      <option value="twitter">X / Twitter</option>
+                      <option value="twitch">Twitch</option>
+                      <option value="youtube">YouTube</option>
+                      <option value="instagram">Instagram</option>
+                      <option value="tiktok">TikTok</option>
+                      <option value="domain">Domínio próprio</option>
+                    </select>
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.6l3 3 3-3"/></svg>
+                  </span>
+                </label>
+              </details>
+            </div>
+          </section>
+
+          <section class="fmiolo" id="perfil" aria-label="Perfil da conta" hidden>
+            <button class="ibtn pfecha" type="button" data-fecha aria-label="Fechar perfil">
+              <svg viewBox="0 0 12 12"><path d="M2.6 2.6l6.8 6.8M9.4 2.6l-6.8 6.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </button>
+            <div class="rola" id="ficha"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="dica" id="dica" role="tooltip" hidden></div>
+  <div class="avisos" id="avisos" role="status"></div>
+</div>
+
+<script id="arte" type="application/json">{{arte}}</script>
+<script type="importmap">{{js}}</script>
+<script type="module">import 'main.js';</script>
+</body>
+</html>

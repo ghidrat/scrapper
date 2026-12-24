@@ -1,0 +1,8 @@
+/target/
+/logo/
+/showcase/
+/Cargo.lock
+exports/
+*.exe
+*.WebView2/
+scrapper_*.json*
